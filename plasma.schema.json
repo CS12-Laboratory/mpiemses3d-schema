@@ -2287,6 +2287,16 @@
           "type": "number",
           "description": "Buffer zone above zssurf where particles are not initially placed."
         },
+        "lower_x_face_solid_zmax": {
+          "type": "number",
+          "default": -9999.0,
+          "description": "Height [grid units] up to which the lower x face (x = 0) is solid, i.e. the terrain continues outside the domain. Boundary-injected particles with z <= this value and photoemission rays that enter through this part of the face are discarded. The default -9999 keeps the whole face open."
+        },
+        "upper_x_face_solid_zmax": {
+          "type": "number",
+          "default": -9999.0,
+          "description": "Height [grid units] up to which the upper x face (x = nx) is solid, i.e. the terrain continues outside the domain. Boundary-injected particles with z <= this value and photoemission rays that enter through this part of the face are discarded. The default -9999 keeps the whole face open."
+        },
         "rcurv": {
           "type": "number",
           "description": "Curvature ratio: minimum-to-maximum radius (for hyperboloid-hole, ellipsoid-hole, dent-rectangle-hole)."

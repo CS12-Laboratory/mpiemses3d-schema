@@ -4447,9 +4447,23 @@
           "description": "Initial outer source temperature [eV]; used with initial_emission_density_m3. Default: 0.0.",
           "minimum": 0
         },
+        "outer_model": {
+          "type": "string",
+          "description": "Outer model: zhao (Zhao sheath, solves the upstream electron normalization), finite_column (fixed reservoir with a 0 V top column_height_m above the face) or presheath (fixed reservoir with a quasi-neutral outer region and electron replacement; needs equal electron and ion species densities). Default: \"zhao\".",
+          "enum": [
+            "zhao",
+            "finite_column",
+            "presheath"
+          ]
+        },
+        "column_height_m": {
+          "type": "number",
+          "description": "finite_column: height [m] of the 0 V top above the face; must be positive for outer_model = finite_column. Default: 0.0.",
+          "minimum": 0
+        },
         "initial_branch": {
           "type": "string",
-          "description": "Type of the initial outer root solved with the initial source. Default: \"auto\".",
+          "description": "Type of the initial outer root solved with the initial source: auto or a type of outer_model (zhao and finite_column: A, B, C; presheath: A, B_out, B_nw, C). Default: \"auto\".",
           "enum": [
             "auto",
             "A",
@@ -4457,13 +4471,15 @@
             "C",
             "a",
             "b",
-            "c"
+            "c",
+            "B_out",
+            "B_nw"
           ]
         },
         "initial_order": {
           "type": "string",
-          "description": "Preference order of types for the initial root (a permutation of ABC). Default: \"ABC\".",
-          "pattern": "^(ABC|ACB|BAC|BCA|CAB|CBA)$"
+          "description": "Preference order of types for the initial root. Blank uses the model default (ABC for zhao, sheath-model's order for the fixed-reservoir model); zhao takes a permutation of ABC, the fixed-reservoir model distinct type names separated by blanks (e.g. \"B_out B_nw A C\"). Default: \"\".",
+          "pattern": "^(|ABC|ACB|BAC|BCA|CAB|CBA|(A|B|C|B_out|B_nw)( +(A|B|C|B_out|B_nw)){0,3})$"
         },
         "barrier_reflection": {
           "type": "boolean",
@@ -4475,7 +4491,7 @@
         },
         "closure": {
           "type": "string",
-          "description": "Outer-state closure: combined (noise-weighted field continuity and current, relaxed), prescribed_field (impose E(H-) with a J=0 fallback) or zero_current (J=0 roots). Default: \"combined\".",
+          "description": "Outer-state closure: combined (noise-weighted field continuity and current, relaxed; recommended for every outer model), prescribed_field (impose E(H-) with a J=0 fallback; zhao only) or zero_current (J=0 roots; ignores the plane field and can settle where the outer field disagrees with the interior, kept for thin cells and comparison). Default: \"combined\".",
           "enum": [
             "combined",
             "prescribed_field",
@@ -4484,7 +4500,7 @@
         },
         "init_from_profile": {
           "type": "boolean",
-          "description": "Start from the standalone J=0 solution evaluated at the top face instead of treating the face as the surface. Default: true."
+          "description": "Start from the standalone J=0 solution solved from the surface and evaluated at the top face instead of treating the face as the surface (the fixed-reservoir model starts its plane-level J=0 iteration from that state, initialize_from_wall). Default: true."
         },
         "field_fit_cells": {
           "type": "integer",
@@ -4521,12 +4537,12 @@
         },
         "scan_span_v": {
           "type": "number",
-          "description": "combined closure: half width of the plane-potential scan around phi_H [V]. Default: 0.6.",
+          "description": "combined closure: initial half width of the plane-potential scan around phi_H [V]; the range is widened while the best state lies on its end. Default: 0.6.",
           "exclusiveMinimum": 0
         },
         "scan_step_v": {
           "type": "number",
-          "description": "combined closure: plane-potential scan step [V] (span/step at most 1000). Default: 0.01.",
+          "description": "combined closure: plane-potential scan step [V] (span/step at most 1000), used for the initial range and the refinement after widening. Default: 0.01.",
           "exclusiveMinimum": 0
         },
         "max_step_v": {
@@ -4544,9 +4560,13 @@
           "description": "combined closure: force an update after this many consecutive held windows. Default: 10.",
           "minimum": 1
         },
+        "combined_max_chi2": {
+          "type": "number",
+          "description": "combined closure: consistency gate. When the best chi2 of the scan exceeds this value no outer state matches E(H-) and J within the noise; the target is not adopted and the present plane state is kept. 0 or negative disables the gate. Default: 10."
+        },
         "init_offset_v": {
           "type": "number",
-          "description": "Test aid: shift the initial plane potential by this amount [V] to check convergence. Default: 0.0."
+          "description": "Test aid: shift the initial plane potential by this amount [V] to check convergence (the fixed-reservoir model starts from the wall-potential state at the shifted potential). Default: 0.0."
         }
       }
     },

@@ -4449,12 +4449,37 @@
         },
         "outer_model": {
           "type": "string",
-          "description": "Outer model: zhao (Zhao sheath, solves the upstream electron normalization), finite_column (fixed reservoir with a 0 V top column_height_m above the face) or presheath (fixed reservoir with a quasi-neutral outer region and electron replacement; needs equal electron and ion species densities). Default: \"zhao\".",
+          "description": "Outer model: zhao (default), crossflow (nonlinear edge, also spelled steady), rarefaction (subsonic or outward wind, zero emission allowed), diurnal (select crossflow once at initialization for positive emission and inward normal Mach >= 1, otherwise rarefaction), finite_column (0 V top) or presheath (electron replacement). Crossflow, rarefaction and presheath require neutral wind. Crossflow also requires equal normal drifts.",
           "enum": [
             "zhao",
+            "crossflow",
+            "steady",
+            "rarefaction",
+            "diurnal",
             "finite_column",
             "presheath"
           ]
+        },
+        "sun_period_steps": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Rotation period in PIC steps for outer_model diurnal. Zero (default) keeps fixed inputs. Each update window uses its midpoint."
+        },
+        "sun_hour_angle_at_start_deg": {
+          "type": "number",
+          "description": "Initial hour angle [deg], zero at local noon, negative in the morning. Default 0."
+        },
+        "sun_latitude_deg": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Local latitude [deg]. Default 0."
+        },
+        "sun_declination_deg": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "description": "Solar declination [deg]. Default 0."
         },
         "column_height_m": {
           "type": "number",
@@ -4463,7 +4488,7 @@
         },
         "initial_branch": {
           "type": "string",
-          "description": "Type of the initial outer root solved with the initial source: auto or a type of outer_model (zhao and finite_column: A, B, C; presheath: A, B_out, B_nw, C). Default: \"auto\".",
+          "description": "Type of the initial outer root solved with the initial source: auto or a type of outer_model (zhao, crossflow, steady and finite_column: A, B, C; rarefaction and diurnal: C; presheath: A, B_out, B_nw, C). Default: \"auto\".",
           "enum": [
             "auto",
             "A",

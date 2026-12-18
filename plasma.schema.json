@@ -4449,16 +4449,54 @@
         },
         "outer_model": {
           "type": "string",
-          "description": "Outer model: zhao (default), crossflow (nonlinear edge, also spelled steady), rarefaction (subsonic or outward wind, zero emission allowed), diurnal (select crossflow once at initialization for positive emission and inward normal Mach >= 1, otherwise rarefaction), finite_column (0 V top) or presheath (electron replacement). Crossflow, rarefaction and presheath require neutral wind. Crossflow also requires equal normal drifts.",
+          "description": "Outer model: zhao (default), crossflow (nonlinear edge, also spelled steady), rarefaction (subsonic or outward wind, zero emission allowed), diurnal (select crossflow once at initialization for positive emission and inward normal Mach >= 1, otherwise rarefaction), field_line (oblique IMF field-line advection boundary from sheath-model), finite_column (0 V top) or presheath (electron replacement). Crossflow, rarefaction, field_line and presheath require neutral wind. Crossflow also requires equal normal drifts.",
           "enum": [
             "zhao",
             "crossflow",
             "steady",
             "rarefaction",
             "diurnal",
+            "field_line",
             "finite_column",
             "presheath"
           ]
+        },
+        "imf_cone_angle_deg": {
+          "type": "number",
+          "minimum": 5.0,
+          "maximum": 90.0,
+          "description": "field_line: IMF cone angle theta_B between solar wind flow and magnetic field [deg], in [5, 90]. Default: 90.0."
+        },
+        "field_line_x_r": {
+          "type": "number",
+          "exclusiveMinimum": -1.0,
+          "exclusiveMaximum": 1.0,
+          "description": "field_line: advection coordinate X_perp in (-1, 1) along U_perp in body radii. Optional; when unset, derived from sun_hour_angle_at_start_deg if nonzero (-sin(theta_B + h)), otherwise defaults to 0.0."
+        },
+        "field_line_side": {
+          "type": "integer",
+          "enum": [
+            -1,
+            1
+          ],
+          "description": "field_line: contact side (-1 or 1). Matches sheath-model: for imf_cone_angle_deg = 45, side = -1 and field_line_x_r = 0 is 09:00 LT sunlit (B || n), while side = 1 and field_line_x_r = 0 is 21:00 LT night (B || n). Default: 1."
+        },
+        "field_line_radius_m": {
+          "type": "number",
+          "exclusiveMinimum": 0.0,
+          "description": "field_line: body radius R [m] for the field-line advection model. Default: 1737.4e3 (lunar radius)."
+        },
+        "field_line_transition": {
+          "type": "string",
+          "enum": [
+            "poisson",
+            "curvature"
+          ],
+          "description": "field_line: outer rarefaction fan transition solver (poisson or curvature). Default: \"poisson\"."
+        },
+        "field_line_gyro_escape": {
+          "type": "boolean",
+          "description": "field_line: reflect the gyro-returned fraction (1 - gyro_escape_fraction) of barrier-clearing electrons back across the top face. Default: false."
         },
         "sun_period_steps": {
           "type": "number",

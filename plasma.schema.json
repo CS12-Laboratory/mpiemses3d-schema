@@ -2522,6 +2522,66 @@
           "type": "integer",
           "description": "Deprecated. Capacity matrix mode retained for backward compatibility. abs(modeww) maps to capacity_matrix_mode; modeww<0 maps to charge_accumulation=1; modeww>0 maps to charge_accumulation=0. When capacity_matrix_mode and charge_accumulation are explicitly set, they take precedence."
         },
+        "bcval": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "number"
+          },
+          "description": "Bias current of each entry in EMSES units of charge per unit time: entry i moves bcval[i]*dt of charge per step from body bcfrom[i] to body bcto[i] (chgacm2 shows the per-step charge, chgacm1 the accumulated charge), scaled by the entry's time profile. Used only when the target is in a floating conductor group; for a fixed-potential target the solver determines the current. Changes the field only with emflag = 0 and charge_accumulation = 1."
+        },
+        "bcfrom": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "integer"
+          },
+          "description": "Source body (1-based object index) of each bias-current entry. 0 = current from outside the conductors."
+        },
+        "bcto": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "integer"
+          },
+          "description": "Target body (1-based object index) of each bias-current entry. The list of bias currents ends at the first entry with bcto = 0."
+        },
+        "bias_current_time_mode": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "description": "Time profile of each bias-current entry, with the emission_time_mode convention. 0 = constant (default), 1 = Gaussian whose peak equals bcval."
+        },
+        "bias_current_start_step": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "integer"
+          },
+          "description": "First step of the bias-current window (inclusive). The window is used only when bias_current_end_step > bias_current_start_step; outside it the entry carries no current. Default 0."
+        },
+        "bias_current_end_step": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "integer"
+          },
+          "description": "Last step of the bias-current window (inclusive). The Gaussian is centred at (start + end)/2. Default 0 (no window: always on)."
+        },
+        "bias_current_time_sigma": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "number"
+          },
+          "description": "Standard deviation [steps] of the Gaussian bias-current profile. 0 or less uses (bias_current_end_step - bias_current_start_step)/4, which needs a window."
+        },
         "conductivity": {
           "type": "number",
           "description": "Surface conductivity for the boundary material [simulation units]. This is a flat scalar, not a per-boundary [[ptcond.boundaries]] entry parameter."

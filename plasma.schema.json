@@ -351,6 +351,11 @@
           "type": "integer",
           "description": "Current diagnostic output interval. Canonical alias for legacy ijdiag. 0=no output."
         },
+        "current_sample_interval": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Steps between the samples of a time-averaged current (field_average_window >= 1). Default 1 = every step. The output step is always sampled. ES mode skips the current deposit in the other steps."
+        },
         "hdf_output_size_limit_gb": {
           "type": "number",
           "description": "Estimated HDF5 diagnostic output size limit [GB]. Default 100.0. Input loading aborts when estimated field/current/particle HDF5 output exceeds this value. Set <=0 to disable the guard."
@@ -389,11 +394,11 @@
         },
         "daverg": {
           "type": "integer",
-          "description": "Time-averaging factor for field diagnostics. 0=instantaneous, >0=averaged over daverg steps."
+          "description": "Time averaging of the field and current diagnostics. 0=instantaneous, >=1=averaged over the output interval (the value itself is not a length)."
         },
         "field_average_window": {
           "type": "integer",
-          "description": "Time-averaging factor for field diagnostics. Canonical alias for legacy daverg. 0=instantaneous."
+          "description": "Time averaging of the field and current diagnostics. Canonical alias for legacy daverg. 0=instantaneous, >=1=averaged over the output interval (the value itself is not a length)."
         },
         "ipahdf": {
           "type": "array",

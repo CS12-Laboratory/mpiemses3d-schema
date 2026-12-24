@@ -4945,6 +4945,11 @@
           "default": false,
           "description": "Suppress all electric forces on particles, including mesh, background, accumulated, point-charge and wave fields. Keep magnetic forces and field evolution/output. Default: false."
         },
+        "single_precision_push": {
+          "type": "boolean",
+          "default": false,
+          "description": "Compute the explicit particle push (field gather, Boris rotation, displacement, current) in single precision, sixteen particles at a time. Particle arrays, fields and charge density stay in double precision. Needs an AVX-512 build; has no effect with the implicit mover, ignore_electric_field, point charges (ntch) or neutral collisions (mfpath), which the run reports at start-up. Default: false."
+        },
         "nxl": {
           "type": "integer",
           "description": "Left damping region width in x [grid cells]. Used when field_boundary_mode=2 (legacy nfbnd=2). Default: 2."

@@ -317,15 +317,15 @@
       "properties": {
         "i1hdf": {
           "type": "integer",
-          "description": "HDF5 output spatial stride in axis 1. -1=no output, 1=every cell."
+          "description": "Not used."
         },
         "i2hdf": {
           "type": "integer",
-          "description": "HDF5 output spatial stride in axis 2. -1=no output, 1=every cell."
+          "description": "Not used."
         },
         "i3hdf": {
           "type": "integer",
-          "description": "HDF5 output spatial stride in axis 3. -1=no output, 1=every cell."
+          "description": "Not used."
         },
         "hdfdigstart": {
           "type": "integer",
@@ -362,7 +362,7 @@
         },
         "iediag": {
           "type": "integer",
-          "description": "Energy diagnostic output interval. 0=no output."
+          "description": "Not used (a value gives a warning at the start)."
         },
         "iddiag": {
           "type": "integer",
@@ -390,7 +390,7 @@
         },
         "walltime_check_interval": {
           "type": "integer",
-          "description": "Number of main loop repetitions between wall-clock time checks. Canonical alias for legacy itchck."
+          "description": "Not used (a value gives a warning at the start). Use jobcon.checkpoint_stop_walltime_min to stop by run time. Canonical alias for legacy itchck."
         },
         "daverg": {
           "type": "integer",
@@ -405,28 +405,28 @@
           "items": {
             "type": "integer"
           },
-          "description": "HDF5 particle data skip factor per species. 0=no output."
+          "description": "Interval [steps] of the HDF5 particle output per species. 0=no output."
         },
         "particle_hdf5_stride": {
           "type": "array",
           "items": {
             "type": "integer"
           },
-          "description": "HDF5 particle data skip factor per species. Canonical alias for legacy ipahdf. 0=no output."
+          "description": "Interval [steps] of the HDF5 particle output per species. Canonical alias for legacy ipahdf. 0=no output."
         },
         "ipadig": {
           "type": "array",
           "items": {
             "type": "integer"
           },
-          "description": "Particle diagnostic output interval per species. 0=no output."
+          "description": "Thinning of the particle output per species: one of every this many particles is written. 0 and 1 write all."
         },
         "particle_output_interval": {
           "type": "array",
           "items": {
             "type": "integer"
           },
-          "description": "Particle diagnostic output interval per species. Canonical alias for legacy ipadig. 0=no output."
+          "description": "Thinning of the particle output per species: one of every this many particles is written. Canonical alias for legacy ipadig. 0 and 1 write all."
         },
         "ipaxyz": {
           "description": "Particle data storage flags (7-element array per species). Elements: [x, y, z, vx, vy, vz, trace_id].",
@@ -869,7 +869,7 @@
             "minimum": 0,
             "maximum": 16
           },
-          "description": "Number of explicit emission planes per species."
+          "description": "Number of explicit emission planes per species. The sum over the species has to equal the number of planes."
         },
         "flpf": {
           "type": "array",
@@ -947,7 +947,7 @@
             "type": "integer",
             "minimum": 1
           },
-          "description": "Conductor ID coupled to emission plane for charge conservation. Each value must be in 1..npc."
+          "description": "Conductor ID coupled to emission plane for charge conservation. Each value must be in 1..npc; not used when npc = 0."
         },
         "nemd": {
           "type": "array",
@@ -1065,7 +1065,7 @@
           "items": {
             "type": "number"
           },
-          "description": "Solar azimuth angle [deg] per species for photoelectron ray-casting emission direction."
+          "description": "Azimuth phi [deg] of the direction in which the light travels, per species, counterclockwise from +x. The light travels along (sin(theta)cos(phi), sin(theta)sin(phi), -cos(theta)) with the zenith angle theta."
         },
         "ray_source_mode": {
           "type": "array",
@@ -1124,14 +1124,14 @@
           "items": {
             "type": "integer"
           },
-          "description": "Time step to begin particle emission per species. 0=from start."
+          "description": "First step of the emission per species. Without an emission_end_step the emission runs from this step to the end."
         },
         "emission_end_step": {
           "type": "array",
           "items": {
             "type": "integer"
           },
-          "description": "Time step to stop particle emission per species. -1=no stop (continue until nstep)."
+          "description": "Last step of the emission per species (inclusive); used when it exceeds emission_start_step. 0 or -1=no last step."
         },
         "emission_time_sigma": {
           "type": "array",
@@ -1141,7 +1141,7 @@
           "description": "Standard deviation [steps] for Gaussian emission time variation per species."
         },
         "emission_leave_anti_particle": {
-          "description": "Leave an anti-particle at the emission site per species to maintain local charge neutrality (default: true).",
+          "description": "Leave the opposite charge where a particle is emitted, per species: on the conductor, or on the surface without conductors (default: true).",
           "allOf": [
             {
               "$ref": "#/$defs/bool_value"
@@ -1225,7 +1225,7 @@
                 "description": "Solar zenith angle [deg] for ray-casting (required when pe_ray_cast=true)."
               },
               "ray_azimuth_angle_deg": {
-                "description": "Solar azimuth angle [deg] for ray-casting (required when pe_ray_cast=true)."
+                "description": "Azimuth [deg] of the direction in which the light travels, for ray-casting (required when pe_ray_cast=true)."
               }
             }
           }
@@ -1463,14 +1463,14 @@
           "items": {
             "type": "integer"
           },
-          "description": "Injection flag at lower x-boundary per species. 0=no injection, 1=inject. Legacy spelling for lower_x_boundary_injection_enabled."
+          "description": "Injection from the lower free particle boundaries per species (all axes with particle_boundary_mode = 2, not only x). 0=no injection, 1=inject. Legacy spelling for lower_x_boundary_injection_enabled."
         },
         "inpb": {
           "type": "array",
           "items": {
             "type": "integer"
           },
-          "description": "Injection flag at upper x-boundary per species. 0=no injection, 1=inject. Legacy spelling for upper_x_boundary_injection_enabled."
+          "description": "Injection from the upper free particle boundaries per species (all axes with particle_boundary_mode = 2, not only x). 0=no injection, 1=inject. Legacy spelling for upper_x_boundary_injection_enabled."
         },
         "injct": {
           "type": "array",
@@ -1492,14 +1492,14 @@
           "items": {
             "type": "integer"
           },
-          "description": "Injection flag at lower x-boundary per species. Canonical alias for legacy inpf. 0=no injection, 1=inject."
+          "description": "Injection from the lower free particle boundaries per species (all axes with particle_boundary_mode = 2, not only x). Canonical alias for legacy inpf. 0=no injection, 1=inject."
         },
         "upper_x_boundary_injection_enabled": {
           "type": "array",
           "items": {
             "type": "integer"
           },
-          "description": "Injection flag at upper x-boundary per species. Canonical alias for legacy inpb. 0=no injection, 1=inject."
+          "description": "Injection from the upper free particle boundaries per species (all axes with particle_boundary_mode = 2, not only x). Canonical alias for legacy inpb. 0=no injection, 1=inject."
         },
         "injection_interval": {
           "type": "array",
@@ -1752,7 +1752,7 @@
         },
         "maxt": {
           "type": "integer",
-          "description": "Maximum wall-clock time [min]."
+          "description": "Not used. Stop by run time with checkpoint_stop_walltime_min."
         },
         "random_seed": {
           "type": "integer",
@@ -1859,7 +1859,7 @@
         },
         "th0js": {
           "type": "number",
-          "description": "Current source initial phase [rad]."
+          "description": "Current source initial phase [deg]."
         }
       }
     },
@@ -2075,8 +2075,20 @@
       "then": {
         "required": [
           "mass_ratio",
-          "qm_sign",
-          "temperature_eV"
+          "qm_sign"
+        ],
+        "anyOf": [
+          {
+            "required": [
+              "temperature_eV"
+            ]
+          },
+          {
+            "required": [
+              "path_temperature_eV",
+              "peth_temperature_eV"
+            ]
+          }
         ]
       },
       "allOf": [
@@ -4812,12 +4824,12 @@
         },
         "hold_max_windows": {
           "type": "integer",
-          "description": "combined closure: force an update after this many consecutive held windows. Default: 10.",
+          "description": "combined closure: force an update after this many consecutive windows held by hold_chi_j or combined_max_chi2. Default: 10.",
           "minimum": 1
         },
         "combined_max_chi2": {
           "type": "number",
-          "description": "combined closure: consistency gate. When the best chi2 of the scan exceeds this value no outer state matches E(H-) and J within the noise; the target is not adopted and the present plane state is kept. 0 or negative disables the gate. Default: 10."
+          "description": "combined closure: consistency gate. When the best chi2 of the scan exceeds this value no outer state matches E(H-) and J within the noise; the target is not adopted and the present plane state is kept, for at most hold_max_windows windows in a row; then the state moves toward the target until chi2 falls below this value. 0 or negative disables the gate. Default: 10."
         },
         "init_offset_v": {
           "type": "number",
@@ -4844,7 +4856,7 @@
         },
         "juncan": {
           "type": "integer",
-          "description": "Uniform current cancellation. 0=off, 1=subtract uniform current, 2=also skip ES component, -2=skip ES only. >=1000 = test particle mode (wave field given externally). Legacy spelling for current_cancellation_mode."
+          "description": "0=normal run, >=1000 = test particle mode (wave field given externally). 1, 2 and -2 are not implemented and act as 0. Legacy spelling for current_cancellation_mode."
         },
         "ionchg": {
           "type": "integer",
@@ -4852,46 +4864,46 @@
         },
         "jxfltr": {
           "type": "integer",
-          "description": "Current-filter option for Jx. -1=no filtering; bit flags 1/2/4 select filtering along x/y/z."
+          "description": "Not used: there is no filter of the current and the field."
         },
         "jyfltr": {
           "type": "integer",
-          "description": "Current-filter option for Jy. -1=no filtering; bit flags 1/2/4 select filtering along x/y/z."
+          "description": "Not used: there is no filter of the current and the field."
         },
         "jzfltr": {
           "type": "integer",
-          "description": "Current-filter option for Jz. -1=no filtering; bit flags 1/2/4 select filtering along x/y/z."
+          "description": "Not used: there is no filter of the current and the field."
         },
         "ipexfl": {
           "type": "integer",
-          "description": "Particle-pushing field filter option for pex. Uses the same bit flags as jxfltr."
+          "description": "Not used: there is no filter of the current and the field."
         },
         "ipeyfl": {
           "type": "integer",
-          "description": "Particle-pushing field filter option for pey. Uses the same bit flags as jyfltr."
+          "description": "Not used: there is no filter of the current and the field."
         },
         "ipezfl": {
           "type": "integer",
-          "description": "Particle-pushing field filter option for pez. Uses the same bit flags as jzfltr."
+          "description": "Not used: there is no filter of the current and the field."
         },
         "nfltrx": {
           "type": "integer",
-          "description": "Electrostatic Ex Fourier filter cutoff. If >0, modes above this wave number are filtered."
+          "description": "Not used: there is no filter of the current and the field."
         },
         "nfltry": {
           "type": "integer",
-          "description": "Electrostatic Ey Fourier filter cutoff. If >0, modes above this wave number are filtered."
+          "description": "Not used: there is no filter of the current and the field."
         },
         "nfltrz": {
           "type": "integer",
-          "description": "Electrostatic Ez Fourier filter cutoff. If >0, modes above this wave number are filtered."
+          "description": "Not used: there is no filter of the current and the field."
         },
         "nfbnd": {
           "type": "array",
           "items": {
             "type": "integer"
           },
-          "description": "Field boundary condition per axis [x,y,z]. 0=periodic, 1=free (absorbing), 2=damping (wave-absorbing layer). Legacy spelling for field_boundary_mode."
+          "description": "Field boundary condition per axis [x,y,z]. 0=periodic, 1=perfectly conducting wall, 2=damping layer in front of the wall (absorbs outgoing waves). Legacy spelling for field_boundary_mode."
         },
         "npbnd": {
           "description": "Particle boundary condition per axis per species (3 x nspec). 0=periodic, 1=reflective, 2=free (escape/inject), 3=outer-sheath matching plane (z only, needs [sheath]), -1=follow field_boundary_mode (legacy nfbnd). Legacy spelling for particle_boundary_mode.",
@@ -4917,7 +4929,7 @@
           ]
         },
         "iphiref": {
-          "description": "Reference point indices for potential solver (2x3 array: [lower,upper] per axis). Legacy spelling for potential_reference_indices.",
+          "description": "Box faces whose mean potential is the reference column of pbody: 1 selects a face, other values leave it out (2x3 array: [lower,upper] per axis). Legacy spelling for potential_reference_indices.",
           "allOf": [
             {
               "$ref": "#/$defs/int_value"
@@ -5039,7 +5051,7 @@
         },
         "field_substeps_per_particle_step": {
           "type": "integer",
-          "description": "Number of field update sub-steps per particle push step. Canonical alias for legacy mltstp. Default: 1."
+          "description": "Number of field update sub-steps per particle push step. More than 1 works only in test-particle mode (current_cancellation_mode >= 1000). Canonical alias for legacy mltstp. Default: 1."
         },
         "implicit_field_substep_factor": {
           "type": "integer",
@@ -5047,7 +5059,7 @@
         },
         "current_cancellation_mode": {
           "type": "integer",
-          "description": "Uniform current cancellation mode. Canonical alias for legacy juncan. >=1000 enables test-particle mode."
+          "description": "0=normal run, >=1000 enables test-particle mode. 1, 2 and -2 are not implemented and act as 0. Canonical alias for legacy juncan."
         },
         "background_ion_charge_mode": {
           "type": "integer",
@@ -5083,7 +5095,7 @@
           "items": {
             "type": "integer"
           },
-          "description": "Field boundary condition per axis [x,y,z]. Canonical alias for legacy nfbnd. 0=periodic, 1=free, 2=damping."
+          "description": "Field boundary condition per axis [x,y,z]. Canonical alias for legacy nfbnd. 0=periodic, 1=perfectly conducting wall, 2=damping layer in front of the wall."
         },
         "field_mask_flags": {
           "type": "array",
@@ -5116,7 +5128,7 @@
           "description": "Potential boundary method per axis [x,y,z]. Canonical alias for legacy mtd_vbnd."
         },
         "potential_reference_indices": {
-          "description": "Reference point indices for potential solver. Canonical alias for legacy iphiref.",
+          "description": "Box faces whose mean potential is the reference column of pbody: 1 selects a face, other values leave it out (2x3 array: [lower,upper] per axis). Canonical alias for legacy iphiref.",
           "allOf": [
             {
               "$ref": "#/$defs/int_value"
@@ -5287,7 +5299,7 @@
             "maxItems": 3
           },
           "maxItems": 4,
-          "description": "Charge-cluster dimensions per source: [[nx, ny, nz], ...]."
+          "description": "Weights of the squared distance per cluster: [[wx, wy, wz], ...]. Larger is thinner along that axis."
         },
         "rclst": {
           "type": "array",
@@ -5300,7 +5312,7 @@
             "maxItems": 5
           },
           "maxItems": 4,
-          "description": "Charge-cluster geometry per source: [[x, y, z, spacing, extent], ...]."
+          "description": "Charge-cluster geometry per cluster: [[x, y, z, standard deviation, cut-off radius], ...]."
         },
         "rhopeak": {
           "type": "array",
@@ -5374,7 +5386,7 @@
           },
           "minItems": 3,
           "maxItems": 3,
-          "description": "Charge-cluster dimensions [nx, ny, nz] in grid cells."
+          "description": "Weights of the squared distance [wx, wy, wz]. Larger is thinner along that axis."
         },
         "rclst": {
           "type": "array",
@@ -5383,7 +5395,7 @@
           },
           "minItems": 5,
           "maxItems": 5,
-          "description": "Charge-cluster geometry [x, y, z, spacing, extent]."
+          "description": "Charge-cluster geometry [x, y, z, standard deviation, cut-off radius]."
         },
         "rhopeak": {
           "type": "number",
@@ -5588,7 +5600,7 @@
             0,
             1
           ],
-          "description": "Injection flag at lower domain boundary. 0=no injection, 1=inject. Legacy spelling for lower_x_boundary_injection_enabled."
+          "description": "Injection from the lower free particle boundaries (all axes with particle_boundary_mode = 2, not only x). 0=no injection, 1=inject. Legacy spelling for lower_x_boundary_injection_enabled."
         },
         "inpb": {
           "type": "integer",
@@ -5596,7 +5608,7 @@
             0,
             1
           ],
-          "description": "Injection flag at upper domain boundary. 0=no injection, 1=inject. Legacy spelling for upper_x_boundary_injection_enabled."
+          "description": "Injection from the upper free particle boundaries (all axes with particle_boundary_mode = 2, not only x). 0=no injection, 1=inject. Legacy spelling for upper_x_boundary_injection_enabled."
         },
         "injct": {
           "type": "integer",
@@ -5645,19 +5657,19 @@
         },
         "ipadig": {
           "type": "integer",
-          "description": "Particle diagnostic output interval. 0=no particle output for this species."
+          "description": "Thinning of the particle output: one of every this many particles is written. 0 and 1 write all."
         },
         "particle_output_interval": {
           "type": "integer",
-          "description": "Particle diagnostic output interval. Canonical alias for legacy ipadig. 0=no particle output for this species."
+          "description": "Thinning of the particle output: one of every this many particles is written. Canonical alias for legacy ipadig. 0 and 1 write all."
         },
         "ipahdf": {
           "type": "integer",
-          "description": "HDF5 particle data skip factor. 0=no HDF5 output for this species."
+          "description": "Interval [steps] of the HDF5 particle output. 0=no output for this species."
         },
         "particle_hdf5_stride": {
           "type": "integer",
-          "description": "HDF5 particle data skip factor. Canonical alias for legacy ipahdf. 0=no HDF5 output for this species."
+          "description": "Interval [steps] of the HDF5 particle output. Canonical alias for legacy ipahdf. 0=no output for this species."
         },
         "npbnd": {
           "type": "array",
@@ -5698,7 +5710,7 @@
         },
         "emission_leave_anti_particle": {
           "type": "boolean",
-          "description": "Leave anti-particle at emission site."
+          "description": "Leave the opposite charge where a particle is emitted: on the conductor, or on the surface without conductors."
         },
         "dnsb": {
           "type": "number",
@@ -5718,11 +5730,11 @@
         },
         "pemax": {
           "type": "number",
-          "description": "Maximum photoemission energy per species."
+          "description": "Not used. Use boundary_se_energy_max."
         },
         "deltaemax": {
           "type": "number",
-          "description": "Maximum energy change per species."
+          "description": "Not used. Use boundary_se_yield_max."
         },
         "particle_boundary_mode": {
           "type": "array",
@@ -5767,7 +5779,7 @@
             0,
             1
           ],
-          "description": "Injection flag at lower domain boundary. Canonical alias for legacy inpf. 0=no injection, 1=inject."
+          "description": "Injection from the lower free particle boundaries (all axes with particle_boundary_mode = 2, not only x). Canonical alias for legacy inpf. 0=no injection, 1=inject."
         },
         "upper_x_boundary_injection_enabled": {
           "type": "integer",
@@ -5775,7 +5787,7 @@
             0,
             1
           ],
-          "description": "Injection flag at upper domain boundary. Canonical alias for legacy inpb. 0=no injection, 1=inject."
+          "description": "Injection from the upper free particle boundaries (all axes with particle_boundary_mode = 2, not only x). Canonical alias for legacy inpb. 0=no injection, 1=inject."
         },
         "injection_interval": {
           "type": "integer",
@@ -5868,7 +5880,7 @@
         },
         "nepl": {
           "type": "integer",
-          "description": "Number of explicit emission planes per species."
+          "description": "Number of explicit emission planes per species. The sum over the species has to equal the number of planes."
         },
         "flpf": {
           "type": "number",
@@ -5900,7 +5912,7 @@
         },
         "ray_azimuth_angle_deg": {
           "type": "number",
-          "description": "Solar azimuth angle [deg] per species for photoelectron ray-casting emission direction."
+          "description": "Azimuth phi [deg] of the direction in which the light travels, per species, counterclockwise from +x. The light travels along (sin(theta)cos(phi), sin(theta)sin(phi), -cos(theta)) with the zenith angle theta."
         },
         "ray_source_mode": {
           "type": "integer",
@@ -5938,11 +5950,11 @@
         },
         "emission_start_step": {
           "type": "integer",
-          "description": "Time step to begin particle emission per species. 0=from start."
+          "description": "First step of the emission per species. Without an emission_end_step the emission runs from this step to the end."
         },
         "emission_end_step": {
           "type": "integer",
-          "description": "Time step to stop particle emission per species. -1=no stop (continue until nstep)."
+          "description": "Last step of the emission per species (inclusive); used when it exceeds emission_start_step. 0 or -1=no last step."
         },
         "emission_time_sigma": {
           "type": "number",
